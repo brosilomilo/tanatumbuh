@@ -176,14 +176,16 @@ body.lock { overflow: hidden; }
 .hero-info b { display: block; color: var(--sage); font-weight: 400; font-size: .66rem; margin-bottom: 4px; }
 
 /* ---------- tentang ---------- */
-.about { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.about { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(16px, 5vw, 72px); align-items: stretch; }
 .arch {
-  grid-column: 1 / span 5; position: relative; overflow: hidden; aspect-ratio: 4 / 5.4;
+  width: 100%; position: relative; overflow: hidden;
   border-radius: 999px 999px 0 0;
   background: linear-gradient(170deg, #b6c5ae 0%, #7f9a80 55%, #3f5f4a 100%);
 }
-.arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.about-txt { grid-column: 7 / span 6; }
+.arch::before { content: ""; display: block; padding-top: 135%; } /* tinggi minimal 4:5.4, selebihnya ikut tinggi teks */
+.about-txt { align-self: center; }
+.arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% center; }
+.about-txt { min-width: 0; }
 .about-txt h2 { font-size: clamp(2.5rem, 5.4vw, 4.6rem); margin: 26px 0 34px; }
 .about-txt h2 em { color: var(--moss); }
 .about-txt p { max-width: 50ch; color: var(--mute); margin-bottom: 18px; }
@@ -282,9 +284,6 @@ footer { background: var(--forest); color: var(--cream); border-top: 1px solid v
   .logo-wrap { grid-column: 1; }
   .burger { display: block; }
   .menu-grid { grid-template-columns: 1fr 1fr; }
-  .about { grid-template-columns: 1fr; }
-  .arch, .about-txt { grid-column: 1; }
-  .arch { max-width: 420px; }
   .visit-grid { grid-template-columns: 1fr; }
   .mapbox { min-height: 340px; }
 }
@@ -393,9 +392,6 @@ footer { background: var(--forest); color: var(--cream); border-top: 1px solid v
   .pillar h3 { font-size: 1.05rem; margin: 8px 0; }
   .pillar p { font-size: .72rem; line-height: 1.6; }
 
-  .about { grid-template-columns: 5fr 7fr; gap: 16px; align-items: start; }
-  .arch { grid-column: 1; }
-  .about-txt { grid-column: 2; }
   .about-txt h2 { font-size: 1.5rem; margin: 0 0 12px; }
   .about-txt p { font-size: .8rem; line-height: 1.7; }
   .about-txt .sign { font-size: 1.05rem; margin-top: 8px; }
