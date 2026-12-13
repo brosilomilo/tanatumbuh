@@ -411,3 +411,6 @@ footer { background: var(--forest); color: var(--cream); border-top: 1px solid v
 
 /* pita selalu satu baris melebar seperti desktop */
 .band { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; gap: min(34px, 2vw); padding: 18px 2vw; font-size: min(1.1rem, 2.35vw); }
+
+/* HP: logo hero disembunyikan, logo di navigasi sudah cukup */
+@media (max-width: 720px) { .hero .brand-lock { display: none; } }
