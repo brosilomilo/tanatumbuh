@@ -78,7 +78,8 @@ $("[data-close]").addEventListener("click", () => zoom.close());
 
 // status buka (jam Padang)
 const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }).format(new Date()));
-$("#status").textContent = hour >= 9 ? "Sedang buka, sampai 00.00 WIB" : "Sedang tutup, buka pukul 09.00 WIB";
+const statusEl = $("#status");
+if (statusEl) statusEl.textContent = hour >= 9 ? "Sedang buka, sampai 00.00 WIB" : "Sedang tutup, buka pukul 09.00 WIB";
 
 // reservasi ke WhatsApp
 $("#book").addEventListener("submit", e => {
